@@ -5,14 +5,31 @@ export interface Article {
   title: string;
   description: string;
   image: ImageSource | number;
+  listImage: ImageSource | number;
+  headerImage: ImageSource | number;
+  shortTitle: string;
+  detailTitle: string;
+  hotText: string;
+  hotNewsId: string;
+  excerpt: string;
+  age: string;
+  date: string;
+  author: string;
+  avatarText: string;
+  avatarColor: string;
+  body: string[];
 }
 
 export interface Child {
   id: string;
   name: string;
-  ageMonths: number;
-  heightCm: number;
-  weightKg: number;
+  ageLabel: string;
+  parent: string;
+  photo?: ImageSource | number;
+  birthDate?: string;
+  gender?: string;
+  weightHeight?: string;
+  notes?: string;
 }
 
 export interface QuickAccessItem {
@@ -21,3 +38,6 @@ export interface QuickAccessItem {
   background: string;
   route: '/grafik' | '/data-anak' | '/artikel';
 }
+
+
+

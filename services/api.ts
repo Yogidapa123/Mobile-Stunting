@@ -1,5 +1,6 @@
 import { Article, Child } from '@/types';
 import { ARTICLES } from '@/constants/articles';
+import { INITIAL_CHILDREN } from '@/constants/children';
 
 // Point this to the backend REST API (which talks to MySQL).
 export const API_BASE_URL =
@@ -26,10 +27,7 @@ export async function getChildren(): Promise<Child[]> {
   try {
     return await request<Child[]>('/children');
   } catch {
-    return [
-      { id: '1', name: 'Aisyah', ageMonths: 14, heightCm: 74, weightKg: 9.2 },
-      { id: '2', name: 'Raka', ageMonths: 26, heightCm: 85, weightKg: 11.4 },
-    ];
+    return INITIAL_CHILDREN;
   }
 }
 
@@ -39,3 +37,4 @@ export function addChild(child: Omit<Child, 'id'>): Promise<Child> {
     body: JSON.stringify(child),
   });
 }
+

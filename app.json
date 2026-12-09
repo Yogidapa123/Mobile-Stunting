@@ -9,7 +9,13 @@
     "userInterfaceStyle": "light",
     "plugins": [
       "expo-router",
-      "expo-image"
+      "expo-image",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Izinkan E-Posyandu Mawar mengakses kamera untuk mengambil foto anak."
+        }
+      ]
     ],
     "ios": {
       "supportsTablet": true
@@ -29,3 +35,4 @@
     }
   }
 }
+

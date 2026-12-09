@@ -1,5 +1,6 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { useRouter } from 'expo-router';
 import { Image } from 'expo-image';
 import { Colors } from '@/constants/Colors';
 import { useScale } from '@/hooks/useScale';
@@ -7,8 +8,12 @@ import { Article } from '@/types';
 
 export default function ArticleCard({ article }: { article: Article }) {
   const sc = useScale();
+  const router = useRouter();
   return (
-    <View style={[styles.card, { borderRadius: sc(24), padding: sc(16), marginBottom: sc(20) }]}>
+    <Pressable
+      accessibilityRole="button"
+      onPress={() => router.push({ pathname: '/article/[id]', params: { id: article.id } })}
+      style={({ pressed }) => [styles.card, pressed && { opacity: 0.85 }, { borderRadius: sc(24), padding: sc(16), marginBottom: sc(20) }]}>
       <Image
         source={article.image}
         contentFit="cover"
@@ -20,7 +25,7 @@ export default function ArticleCard({ article }: { article: Article }) {
           {article.description}
         </Text>
       </View>
-    </View>
+    </Pressable>
   );
 }
 
@@ -39,3 +44,4 @@ const styles = StyleSheet.create({
   title: { fontWeight: '800', color: Colors.navy, marginBottom: 4 },
   desc: { color: Colors.navy },
 });
+
