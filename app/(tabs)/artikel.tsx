@@ -5,7 +5,7 @@ import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '@/constants/Colors';
-import { ARTICLES } from '@/constants/articles';
+import { useArticles } from '@/services/articleStore';
 import { useScale } from '@/hooks/useScale';
 import { Article } from '@/types';
 
@@ -51,6 +51,7 @@ export default function ArtikelScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const sc = useScale();
+  const articles = useArticles();
   return (
     <View style={styles.root}>
       <View style={[styles.header, { paddingTop: insets.top + sc(16), paddingBottom: sc(18) }]}>
@@ -62,12 +63,19 @@ export default function ArtikelScreen() {
           <Ionicons name="chevron-back" size={sc(22)} color={Colors.primary} />
         </Pressable>
         <Text style={[styles.headerTitle, { fontSize: sc(18) }]}>ARTIKEL</Text>
+        <Pressable
+          accessibilityLabel="Tambah artikel"
+          onPress={() => router.push('/article/add')}
+          style={[styles.back, { width: sc(36), height: sc(36), borderRadius: sc(10), right: sc(40), left: undefined, top: insets.top + sc(14) }]}
+        >
+          <Ionicons name="add" size={sc(24)} color={Colors.primary} />
+        </Pressable>
       </View>
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingHorizontal: sc(45), paddingTop: sc(10), paddingBottom: sc(110) }}
       >
-        {ARTICLES.map((a) => (
+        {articles.map((a) => (
           <ListItem key={a.id} article={a} />
         ))}
       </ScrollView>

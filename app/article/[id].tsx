@@ -5,7 +5,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '@/constants/Colors';
-import { getArticleById } from '@/constants/articles';
+import { getArticleById } from '@/services/articleStore';
 import { useScale } from '@/hooks/useScale';
 
 const SERIF = Platform.select({ ios: 'Georgia', default: 'serif' });

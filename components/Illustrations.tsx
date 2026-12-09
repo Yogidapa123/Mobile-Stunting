@@ -79,3 +79,28 @@ export function BannerArt({ width, height }: { width: number; height: number }) 
     </Svg>
   );
 }
+
+/** Child standing next to a height ruler, used on the growth status screen. */
+export function StatusFigure({ width = 110, height = 150, color = '#2864E8' }: { width?: number; height?: number; color?: string }) {
+  return (
+    <Svg width={width} height={height} viewBox="0 0 110 150">
+      <Rect x={84} y={10} width={14} height={135} rx={4} fill="#DCE8FF" />
+      <Rect x={88} y={20} width={6} height={2} fill="#9DB4E6" />
+      <Rect x={88} y={40} width={6} height={2} fill="#9DB4E6" />
+      <Rect x={88} y={60} width={6} height={2} fill="#9DB4E6" />
+      <Rect x={88} y={80} width={6} height={2} fill="#9DB4E6" />
+      <Rect x={88} y={100} width={6} height={2} fill="#9DB4E6" />
+      <Rect x={88} y={120} width={6} height={2} fill="#9DB4E6" />
+      <Rect x={30} y={110} width={9} height={34} fill="#2F4E8F" />
+      <Rect x={43} y={110} width={9} height={34} fill="#2F4E8F" />
+      <Rect x={24} y={62} width={34} height={52} rx={9} fill={color} />
+      <Rect x={14} y={64} width={9} height={36} rx={4.5} fill="#F6C9A0" />
+      <Rect x={59} y={64} width={9} height={36} rx={4.5} fill="#F6C9A0" />
+      <Circle cx={41} cy={40} r={20} fill="#F6C9A0" />
+      <Path d="M21 40 A20 20 0 0 1 61 40 Q41 28 21 40 Z" fill="#3B2A20" />
+      <Circle cx={34} cy={44} r={2} fill="#3B2A20" />
+      <Circle cx={48} cy={44} r={2} fill="#3B2A20" />
+      <Path d="M35 54 Q41 50 47 54" stroke="#B5533C" strokeWidth={1.6} fill="none" />
+    </Svg>
+  );
+}

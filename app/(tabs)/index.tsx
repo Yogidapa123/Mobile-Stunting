@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -9,9 +9,8 @@ import QuickAccessCard from '@/components/QuickAccessCard';
 import ArticleCard from '@/components/ArticleCard';
 import { Colors } from '@/constants/Colors';
 import { useScale } from '@/hooks/useScale';
-import { getArticles } from '@/services/api';
-import { ARTICLES } from '@/constants/articles';
-import { Article, QuickAccessItem } from '@/types';
+import { useArticles } from '@/services/articleStore';
+import { QuickAccessItem } from '@/types';
 
 const QUICK: QuickAccessItem[] = [
   { key: 'grafik', title: 'Grafik', background: Colors.cardBlue, route: '/grafik' },
@@ -35,15 +34,7 @@ export default function HomeScreen() {
   const insets = useSafeAreaInsets();
   const sc = useScale();
   const [query, setQuery] = useState('');
-  const [articles, setArticles] = useState<Article[]>(ARTICLES);
-
-  useEffect(() => {
-    let alive = true;
-    getArticles().then((a) => alive && setArticles(a));
-    return () => {
-      alive = false;
-    };
-  }, []);
+  const articles = useArticles();
 
   const filtered = useMemo(
     () => articles.filter((a) => a.title.toLowerCase().includes(query.trim().toLowerCase())),

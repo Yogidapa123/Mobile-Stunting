@@ -20,7 +20,15 @@ export interface Article {
   body: string[];
 }
 
+export interface Measurement {
+  date: string;
+  ageMonths: number;
+  heightCm: number;
+  weightKg: number;
+}
+
 export interface Child {
+  measurements?: Measurement[];
   id: string;
   name: string;
   ageLabel: string;
@@ -41,3 +49,12 @@ export interface QuickAccessItem {
 
 
 
+
+
+export interface User {
+  name: string;
+  email: string;
+  birthDate: string;
+  phone: string;
+  photo?: string;
+}
